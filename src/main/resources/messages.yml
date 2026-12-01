@@ -1,0 +1,395 @@
+# ==========================================
+#  RegionBGM 訊息檔
+#  支援 & 顏色碼與 &#RRGGBB；{名稱} 是變數，會自動換成實際的值。
+#  缺少的項目會在啟動與 /bgm reload 時自動補上。
+# ==========================================
+
+no-permission: "&c你沒有權限。"
+player-only: "&c這個指令只能由玩家執行。"
+unknown-command: "&c未知的指令，輸入 &e/{label} help &c查看說明。"
+name-invalid: "&c名稱只能用文字、數字、_、-，可用 / 分子資料夾（最多 3 層），每段最多 32 字。"
+reloaded: "&a已重新載入：{regions} 個區域、{playlists} 個播放清單、{sounds} 個自訂音檔。"
+
+help:
+  player:
+    - "&d&lRegionBGM &7區域背景音樂"
+    - "&e/{label} info &7- 查看目前所在區域與正在播放的音樂"
+  admin:
+    - "&e/{label} &7- 開啟管理介面"
+    - "&e/{label} pos1 &7/ &epos2 &7- 把區域的兩個角落設成你站的位置"
+    - "&e/{label} create <名稱> [世界] &7- 新增區域（有選角落時用選取範圍；指定世界或沒選角落時是整個世界）"
+    - "&e/{label} edit <名稱> &7- 編輯區域"
+    - "&e/{label} delete <名稱> &7- 刪除區域"
+    - "&e/{label} list &7- 列出所有區域"
+    - "&e/{label} playlist <create|delete> <名稱> &7- 新增或刪除播放清單"
+    - "&e/{label} reload &7- 重新載入設定、區域、播放清單與音樂庫"
+    - "&e/{label} version &7- 檢查更新"
+
+usage:
+  create: "&c用法：/{label} create <名稱> [世界]"
+  delete: "&c用法：/{label} delete <名稱>"
+  edit: "&c用法：/{label} edit <名稱>"
+  playlist: "&c用法：/{label} playlist <create|delete> <名稱>"
+
+selection:
+  pos1: "&a角落 1 設為 &e{pos}&a（{world}）。"
+  pos2: "&a角落 2 設為 &e{pos}&a（{world}）。"
+
+region:
+  exists: "&c已經有叫 {name} 的區域了。"
+  too-many: "&c區域數量已達上限（{max}）。"
+  no-world: "&c找不到世界 {world}。"
+  need-world: "&c從後台新增時要指定世界：create <名稱> <世界>。"
+  created: "&a已新增區域 &e{name}&a（{world}：{from} ~ {to}），接著到介面選播放清單。"
+  created-world: "&a已新增區域 &e{name}&a（整個 {world}），接著到介面選播放清單。"
+  not-found: "&c找不到區域 {name}。"
+  deleted: "&a已刪除區域 {name}。"
+  corner-set: "&a角落設為 &e{x}, {y}, {z}&a。"
+
+rule:
+  too-many: "&c規則數量已達上限（{max}）。"
+  gone: "&c這條規則已經不存在（可能被其他管理員刪掉了）。"
+
+playlist:
+  exists: "&c已經有叫 {name} 的播放清單了。"
+  too-many: "&c播放清單數量已達上限（{max}）。"
+  too-many-tracks: "&c一個播放清單最多 {max} 首。"
+  created: "&a已新增播放清單 &e{name}&a。"
+  deleted: "&a已刪除播放清單 {name}（用到它的規則會略過它）。"
+  not-found: "&c找不到播放清單 {name}。"
+  track-added: "&a已把 &e{track} &a加到 {name}。"
+
+track:
+  cannot-play: "&c這首無法播放：找不到音檔、原版沒有這個音效，或不知道長度。"
+
+info:
+  none: "無"
+  region: "&7所在區域：&e{region}"
+  playing: "&7正在播放：&e{track} &7（還剩 {left} 秒）"
+  waiting: "&7目前是曲間空檔，約 {seconds} 秒後播放下一首。"
+  silent: "&7目前沒有配樂。"
+
+list:
+  header: "&d區域列表（{count}，依優先順序）："
+  entry: "&7- &e{name} &7{world} {range} &8優先度 {priority}"
+
+input:
+  cancel-hint: "&7輸入 &e{word} &7取消。"
+  timeout: "&c輸入逾時，已取消。"
+  region-name: "&e請在聊天室輸入新區域的名稱&7（有用 /bgm pos1、pos2 選角落時用選取範圍，否則是你所在的整個世界）"
+  playlist-name: "&e請在聊天室輸入播放清單的名稱&7（可用 / 分資料夾，例如 town/day）"
+  priority: "&e請輸入優先度&7（-1000～1000，數字大的優先）"
+  gap: "&e請輸入曲間空檔秒數&7（例如 30-120 每次隨機，或 0 不留空檔；輸入 - 改回預設）"
+  game-time: "&e請輸入遊戲時段&7（tick，0 = 早上 6 點、6000 = 正午、13000 = 入夜、18000 = 午夜；例如 13000-1000 代表晚上；輸入 - 清除）"
+  real-time: "&e請輸入現實時段&7（時區 {zone}，例如 22:00-06:00；輸入 - 清除）"
+  vanilla-sound: "&e請輸入原版音效與長度秒數&7（例如 minecraft:music.overworld.cherry_grove 180）"
+  bad-number: "&c請輸入 {min}～{max} 之間的整數。"
+  bad-gap: "&c格式錯誤，例如 30-120 或 60。"
+  bad-game-time: "&c格式錯誤，例如 13000-1000（0～24000）。"
+  bad-real-time: "&c格式錯誤，例如 22:00-06:00。"
+  bad-sound: "&c找不到這個原版音效，或沒有寫長度秒數。"
+
+category:
+  master: "主音量"
+  music: "音樂"
+  record: "唱片機／音符盒"
+  weather: "天氣"
+  block: "方塊"
+  hostile: "敵對生物"
+  neutral: "友善生物"
+  player: "玩家"
+  ambient: "環境"
+  voice: "語音／旁白"
+  ui: "介面"
+
+mode:
+  order: "依序輪播"
+  shuffle: "洗牌（每輪打亂順序）"
+  random: "隨機（可能重複）"
+
+sound-error:
+  too-small: "檔案太小"
+  not-ogg: "不是 Ogg 檔"
+  incomplete: "檔案不完整"
+  not-vorbis: "不是 Ogg Vorbis 格式"
+  bad-format: "聲道或取樣率錯誤"
+  no-length: "讀不到長度"
+
+gui:
+  common:
+    enabled: "&a開啟"
+    disabled: "&7關閉"
+    back:
+      name: "&e返回"
+      lore: []
+    prev:
+      name: "&e上一頁"
+      lore: []
+    next:
+      name: "&e下一頁"
+      lore: []
+  main:
+    title: "&8RegionBGM 區域列表"
+    region:
+      name: "&e{name}"
+      lore:
+        - "&7世界：&f{world}"
+        - "&7範圍：&f{range}"
+        - "&7優先度：&f{priority}"
+        - "&7規則：&f{rules} 條"
+        - "&7音量滑桿：&f{category}"
+        - ""
+        - "&a左鍵：編輯"
+    create:
+      name: "&a新增區域"
+      lore:
+        - "&7先用 &e/bgm pos1&7、&e/bgm pos2 &7選兩個角落，"
+        - "&7沒選時是你所在的整個世界。"
+    playlists:
+      name: "&b播放清單"
+      lore:
+        - "&7共 {count} 個"
+    library:
+      name: "&d音樂庫"
+      lore:
+        - "&7自訂音檔 {count} 個，另有原版唱片"
+        - "&7左鍵：試聽"
+  region:
+    title: "&8區域：{name}"
+    whole-world: "整個世界"
+    range: "{from} ~ {to}"
+    category-default: "預設（{category}）"
+    gap-default: "預設（{gap} 秒）"
+    info:
+      name: "&e{name}"
+      lore:
+        - "&7世界：&f{world}"
+        - "&7範圍：&f{range}"
+        - "&7優先度：&f{priority}"
+        - "&7音量滑桿：&f{category}"
+        - "&7曲間空檔：&f{gap}"
+    corner1:
+      name: "&a角落 1 設成我站的位置"
+      lore:
+        - "&7另一個角落不變"
+    corner2:
+      name: "&6角落 2 設成我站的位置"
+      lore:
+        - "&7另一個角落不變"
+    whole-toggle:
+      name: "&e整個世界：{state}"
+      lore:
+        - "&7開啟後整個世界都算這個區域，"
+        - "&7適合當作底層的預設配樂（優先度設低一點）"
+    priority:
+      name: "&e優先度：&f{priority}"
+      lore:
+        - "&7區域重疊時數字大的優先；"
+        - "&7一樣大時範圍小的優先"
+        - "&a左鍵：輸入新數字"
+    category:
+      name: "&e音量滑桿：&f{category}"
+      lore:
+        - "&7玩家在客戶端用這個滑桿調音量"
+        - "&a左鍵：切換"
+    gap:
+      name: "&e曲間空檔：&f{gap}"
+      lore:
+        - "&7每首之間隨機停幾秒（不是一直播）"
+        - "&a左鍵：輸入新的值"
+    rules:
+      name: "&b時段規則（{count} 條）"
+      lore:
+        - "&7依遊戲時間、現實時間決定播哪些清單"
+        - "&7或設成無配樂；由上往下第一條符合的生效"
+    delete:
+      name: "&c刪除區域"
+      lore: []
+  rules:
+    title: "&8{name} 的時段規則"
+    rule-name: "&e規則 #{number}"
+    silent: "&c無配樂"
+    no-playlist: "&7尚未選播放清單（不播）"
+    missing: "&c{name}（不存在）"
+    any: "不限"
+    lore:
+      - "&7播放：&f{playlists}"
+      - "&7遊戲時段：&f{game}"
+      - "&7現實時段：&f{real}"
+    click:
+      - ""
+      - "&a左鍵：編輯"
+    add:
+      name: "&a新增規則"
+      lore:
+        - "&7加在最後面"
+    help:
+      name: "&e說明"
+      lore:
+        - "&7由上往下找，第一條條件都符合的生效；"
+        - "&7都不符合時沒有配樂。"
+        - "&7例：第 1 條 現實 02:00-06:00 無配樂、"
+        - "&7第 2 條 遊戲 13000-0 夜晚清單、"
+        - "&7第 3 條 不限 白天清單"
+  rule:
+    title: "&8{name} 規則 #{number}"
+    playlists:
+      name: "&b播放清單（{count} 個）"
+      lore:
+        - "&7多個清單會依序輪流：一個播完一輪換下一個"
+    silent:
+      name: "&e無配樂：{state}"
+      lore:
+        - "&7開啟後，符合這條規則的時段不播任何音樂"
+    game-time:
+      name: "&e遊戲時段：&f{value}"
+      lore:
+        - "&7例如 13000-1000 = 晚上"
+        - "&a左鍵：輸入（輸入 - 清除）"
+    real-time:
+      name: "&e現實時段：&f{value}"
+      lore:
+        - "&7時區：{zone}，例如 02:00-06:00"
+        - "&a左鍵：輸入（輸入 - 清除）"
+    up:
+      name: "&e往上移"
+      lore: []
+    down:
+      name: "&e往下移"
+      lore: []
+    delete:
+      name: "&c刪除這條規則"
+      lore: []
+  picker:
+    title: "&8選擇播放清單"
+    name: "&e{name}"
+    info:
+      - "&7{count} 首，{mode}"
+    missing:
+      - "&c這個播放清單已不存在"
+    selected:
+      - "&a已選（第 {order} 個）"
+      - "&7左鍵：移除"
+    not-selected:
+      - "&7左鍵：加入"
+    create:
+      name: "&a新增播放清單並加入"
+      lore: []
+  playlists:
+    title: "&8播放清單"
+    name: "&e{name}"
+    lore:
+      - "&7{count} 首，{mode}"
+      - "&a左鍵：編輯"
+    create:
+      name: "&a新增播放清單"
+      lore: []
+  playlist:
+    title: "&8播放清單：{name}"
+    track-click:
+      - "&a左鍵：試聽、調整順序、移除"
+    mode:
+      name: "&e播放模式：&f{mode}"
+      lore:
+        - "&a左鍵：切換"
+    add:
+      name: "&a新增曲目"
+      lore:
+        - "&7從音樂庫挑選"
+    delete:
+      name: "&c刪除播放清單"
+      lore: []
+  track:
+    title: "&8曲目"
+    name: "&e#{number} {track}"
+    custom: "自訂音樂"
+    vanilla: "原版"
+    lore:
+      - "&7長度：&f{length}"
+      - "&7類型：&f{type}"
+    invalid:
+      - "&c找不到音檔、原版沒有這個音效，或不知道長度"
+      - "&c播放時會略過"
+    none: []
+    preview:
+      name: "&a試聽"
+      lore:
+        - "&7播給你自己聽，暫停區域音樂"
+    stop:
+      name: "&c停止試聽"
+      lore: []
+    up:
+      name: "&e往前移"
+      lore: []
+    down:
+      name: "&e往後移"
+      lore: []
+    remove:
+      name: "&c從清單移除"
+      lore: []
+  library:
+    title: "&8音樂庫"
+    title-add: "&8音樂庫：點選加入"
+    click-preview:
+      - "&a左鍵：試聽"
+    click-add:
+      - "&a左鍵：加到播放清單最後"
+    bad-file: "&c{file}"
+    bad-file-lore:
+      - "&c無法使用：{reason}"
+    other:
+      name: "&e加入其他原版音效"
+      lore:
+        - "&7例如原版的生態域音樂，需要自己輸入長度"
+    help:
+      name: "&e說明"
+      lore:
+        - "&7自訂音樂：把 .ogg（Ogg Vorbis）放進"
+        - "&f{folder}"
+        - "&7可用子資料夾分類，放好後 /bgm reload"
+        - "&7需要 MCPackHub 發送材質包給玩家"
+  confirm:
+    title: "&8確認"
+    delete-region: "&c確定要刪除區域 {name}？"
+    delete-playlist: "&c確定要刪除播放清單 {name}？"
+    confirm:
+      name: "&a確定"
+      lore: []
+    cancel:
+      name: "&c取消"
+      lore: []
+
+pack:
+  java-description: "RegionBGM 區域背景音樂"
+  bedrock-description: "RegionBGM 區域背景音樂"
+
+version:
+  current: "&7目前版本：&e{version}"
+  checking: "&7正在向 GitHub 檢查更新…"
+  newer: "&a有新版本 &e{latest}&a（目前 {current}），下載：&b{url}"
+  latest: "&a目前已是最新版本。"
+  dev: "&e目前版本比 GitHub 上的新（開發版）。"
+  failed: "&c檢查更新失敗：{reason}"
+  join-notify: "&aRegionBGM 有新版本 &e{latest}&a（目前 {current}），下載：&b{url}"
+  reason-offline: "無法連線到 GitHub"
+  reason-no-release: "GitHub 上還沒有任何發布版本"
+
+console:
+  enabled: "RegionBGM {version} 已啟用：{regions} 個區域、{playlists} 個播放清單、{sounds} 個自訂音檔。"
+  config-filled: "config.yml 補上了 {count} 個缺少的項目。"
+  messages-filled: "messages.yml 補上了 {count} 個缺少的項目。"
+  bad-zone: "無法辨識時區 {zone}，改用伺服器時區。"
+  file-save-failed: "無法寫入 {file}：{reason}"
+  file-delete-failed: "無法刪除 {file}"
+  file-unreadable: "無法讀取 {file}（格式錯誤），已略過。"
+  io-timeout: "關服時等待存檔逾時，部分修改可能沒有寫入。"
+  scan-failed: "無法讀取 sounds 資料夾：{reason}"
+  sound-invalid: "音檔 {file} 無法使用：{reason}"
+  pack-no-mcpackhub: "有 {count} 個自訂音檔（或開啟了原版音樂無聲），但沒有啟用 MCPackHub，自訂音樂不會播放。"
+  pack-submitted: "已把材質包交給 MCPackHub（{count} 個自訂音檔，約 {kb} KB）。"
+  pack-failed: "產生材質包失敗：{reason}"
+  tick-error: "處理玩家 {player} 的音樂時發生錯誤：{reason}"
+  update-newer: "有新版本 {latest}（目前 {current}），下載：{url}"
+  update-latest: "目前已是最新版本。"
+  update-dev: "目前版本比 GitHub 上的新（開發版）。"
+  update-failed: "檢查更新失敗：{reason}"

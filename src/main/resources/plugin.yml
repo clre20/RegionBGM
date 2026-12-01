@@ -1,0 +1,43 @@
+name: RegionBGM
+description: '${project.description}'
+version: '${project.version}'
+website: '${project.url}'
+
+main: clre20.regionBGM.RegionBGM
+api-version: '26.3'
+load: POSTWORLD
+softdepend: [ HttpHub, MCPackHub, Geyser-Spigot, floodgate ]
+
+authors: [ Clre20 ]
+
+commands:
+  regionbgm:
+    description: RegionBGM 主指令
+    usage: /regionbgm help
+    aliases: [ bgm, rbgm ]
+
+permissions:
+  regionbgm.*:
+    description: RegionBGM 全部權限
+    default: op
+    children:
+      regionbgm.help: true
+      regionbgm.info: true
+      regionbgm.admin: true
+      regionbgm.reload: true
+      regionbgm.version: true
+  regionbgm.help:
+    description: 使用 /bgm help
+    default: true
+  regionbgm.info:
+    description: 使用 /bgm info 查看目前所在區域與正在播放的音樂
+    default: true
+  regionbgm.admin:
+    description: 管理區域、播放清單與時段（指令與箱子介面）
+    default: op
+  regionbgm.reload:
+    description: 使用 /bgm reload 重新載入設定、區域與音樂
+    default: op
+  regionbgm.version:
+    description: 使用 /bgm version 檢查更新，並在有新版時登入收到提醒
+    default: op

@@ -1,0 +1,49 @@
+# ==========================================
+#  RegionBGM 設定檔
+#  區域與播放清單分別存在 regions/ 與 playlists/ 資料夾（可用子資料夾分類），
+#  建議用 /bgm 的箱子介面編輯；手動改檔後執行 /bgm reload。
+#  自訂音樂（.ogg）放在 sounds/ 資料夾（可用子資料夾分類）。
+# ==========================================
+
+# 訊息前綴
+prefix: "&8[&dRegionBGM&8] &r"
+
+update-checker:
+  # 啟動時在背景向 GitHub 檢查一次新版本
+  check-on-startup: true
+  # 有新版時，具備 regionbgm.version 權限的管理員登入 3 秒後收到提醒
+  notify-on-join: true
+
+playback:
+  # 多久檢查一次玩家所在的區域（tick，20 = 1 秒；最少 5）
+  check-interval-ticks: 10
+  # 玩家登入後幾秒才開始播放
+  join-delay-seconds: 3
+  # 換區域時，舊音樂停止後隔幾秒才播新的（新區域也有正在播的這首時不會打斷）
+  switch-delay-seconds: 1
+  # 區域沒有設定曲間空檔時用這個（秒，「最少-最多」，每次隨機）
+  default-gap: "20-60"
+  # 區域沒有指定時使用的音量滑桿：music（音樂）、record（唱片機／音符盒）、ambient（環境）、master（主音量）等
+  default-category: "music"
+  # 現實時間時段使用的時區（留空 = 伺服器時區，例如 Asia/Taipei）
+  time-zone: ""
+
+vanilla-music:
+  # 我們的音樂開始時，停掉客戶端正在播的原版背景音樂
+  stop-on-start: true
+  # 播放期間每幾秒再停一次原版背景音樂（客戶端偶爾會自己開始播；0 = 不重複停）
+  stop-interval-seconds: 15
+  # 用材質包把原版背景音樂換成無聲（只影響 Java 版；會影響整個伺服器，需要 MCPackHub）
+  silence-with-pack: false
+
+pack:
+  # 自訂音樂與「原版背景音樂無聲」的材質包交給 MCPackHub 合併發送（沒裝 MCPackHub 時自訂音樂不會播放）
+  use-mcpackhub: true
+  # 基岩版自訂音樂使用的音量類別（music 或 record）
+  bedrock-category: "music"
+
+gui:
+  # 在聊天室輸入文字時，輸入這個字可以取消
+  cancel-word: "取消"
+  # 輸入等待秒數
+  input-timeout-seconds: 60
